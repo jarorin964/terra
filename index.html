@@ -4,6 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TERRA GLYPH TRANSLATOR｜テラ文字変換ツール</title>
+<meta name="description" content="日本語・英語の文章をアークナイツのサルカズ・テラ・サーミ文字に変換。キャラ名は英語表記に自動変換し、画像に重ねて保存できます。">
+<link rel="canonical" href="https://arknights-tralrate.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TERRA GLYPH TRANSLATOR">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="TERRA GLYPH TRANSLATOR｜テラ文字変換ツール">
+<meta property="og:description" content="文章をアークナイツのサルカズ・テラ・サーミ文字に変換。キャラ名は英語表記に自動変換、画像に重ねて保存もできます。">
+<meta property="og:url" content="https://arknights-tralrate.vercel.app/">
+<meta property="og:image" content="https://arknights-tralrate.vercel.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TERRA GLYPH TRANSLATOR テラ文字変換ツール">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TERRA GLYPH TRANSLATOR｜テラ文字変換ツール">
+<meta name="twitter:description" content="文章をアークナイツのサルカズ・テラ・サーミ文字に変換。キャラ名は英語表記に自動変換。">
+<meta name="twitter:image" content="https://arknights-tralrate.vercel.app/og-image.png">
+<meta name="theme-color" content="#121214">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Oxanium:wght@500;700&display=swap">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
@@ -53,6 +70,8 @@ input[type=color]{width:34px;height:26px;padding:0;border:1px solid var(--line);
 footer{text-align:center;font-size:.7rem;color:var(--sub);padding:8px 16px 28px;letter-spacing:.1em}
 @media(min-width:600px){.ctl{grid-template-columns:repeat(4,1fr)}}
 </style>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <div class="hz"></div>
@@ -84,7 +103,7 @@ footer{text-align:center;font-size:.7rem;color:var(--sub);padding:8px 16px 28px;
 <div class="row" style="margin:0 0 10px">
 <label class="btn ghost" style="cursor:pointer">画像を選ぶ<input type="file" id="file" accept="image/*" hidden></label>
 <button class="btn ghost" id="clr" disabled>画像を外す</button>
-<button class="btn ghost" id="ctr">中央に戻す</button>
+<button class="btn ghost" id="ctr">位置・回転を戻す</button>
 </div>
 <div id="stage"><img id="bgimg" alt=""><div id="layer"></div></div>
 <p class="hint">文字をドラッグで移動、2本指で拡大縮小できます。画像なしの市松模様は透明な背景です。</p>
@@ -196,6 +215,7 @@ function fill(el,L,k){
 }
 const FX={none:()=>'none',shadow:s=>`drop-shadow(0 ${s*.04}px ${s*.1}px rgba(0,0,0,.75))`,glow:s=>`drop-shadow(0 0 ${s*.15}px ${$('col').value})`};
 function render(){
+  if(Math.abs(+$('rot').value)<=3)$('rot').value=0;
   const ro=conv($('in').value),stage=$('stage'),sw=stage.clientWidth,sh=stage.clientHeight;
   if(!sw)return;
   const size=sw*(+$('size').value)/100,L=layout(ro,key,size,sw*.92);
@@ -231,7 +251,7 @@ $('file').onchange=e=>{
   im.src=url;e.target.value='';
 };
 $('clr').onclick=()=>{bg=null;$('bgimg').style.display='none';$('stage').style.aspectRatio='4/3';$('bComp').disabled=true;$('clr').disabled=true;render()};
-$('ctr').onclick=()=>{px=py=.5;render()};
+$('ctr').onclick=()=>{px=py=.5;$('rot').value=0;render()};$('rot').ondblclick=()=>{$('rot').value=0;render()};
 // export
 const imgC={};const loadImg=(k,id)=>imgC[k+id]||(imgC[k+id]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=G[k][id][0]}));
 async function drawLayer(c,f,cx,cy){
