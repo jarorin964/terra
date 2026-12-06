@@ -17,6 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="TERRA GLYPH TRANSLATOR テラ文字変換ツール">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@bqxtWsWbHs68254">
 <meta name="twitter:title" content="TERRA GLYPH TRANSLATOR｜テラ文字変換ツール">
 <meta name="twitter:description" content="文章をアークナイツのサルカズ・テラ・サーミ文字に変換。キャラ名は英語表記に自動変換。">
 <meta name="twitter:image" content="https://arknights-tralrate.vercel.app/og-image.png">
@@ -67,6 +68,7 @@ input[type=color]{width:34px;height:26px;padding:0;border:1px solid var(--line);
 #modal img{max-width:100%;max-height:70%;background:conic-gradient(#2a2a2e 25%,#34343a 0 50%,#2a2a2e 0 75%,#34343a 0) 0 0/20px 20px}
 .chk{display:flex;gap:8px;align-items:center;font-size:.8rem;color:var(--sub);margin-top:10px}.chk input{accent-color:var(--ac);width:16px;height:16px}
 .mrow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.credit{margin-bottom:6px;font-family:Oxanium,"Noto Sans JP",sans-serif;letter-spacing:.14em}.credit a{color:var(--ac);text-decoration:none;font-weight:700;border-bottom:1px solid var(--ac)}.credit a span{font-weight:400;color:var(--sub)}
 footer{text-align:center;font-size:.7rem;color:var(--sub);padding:8px 16px 28px;letter-spacing:.1em}
 @media(min-width:600px){.ctl{grid-template-columns:repeat(4,1fr)}}
 </style>
@@ -128,7 +130,10 @@ footer{text-align:center;font-size:.7rem;color:var(--sub);padding:8px 16px 28px;
 <p class="note">仮名はローマ字に直してから文字に置き換えます。漢字は読みを判定できないため、そのまま表示されます（ひらがなで入力してください）。記号は . , ! ? : ; - _ + = * ~ ' " ( ) [ ] / < > に対応します。</p>
 </section>
 </main>
-<footer>FAN-MADE TOOL ／ NOT AFFILIATED WITH HYPERGRYPH · YOSTAR</footer>
+<footer>
+<div class="credit">CREATED BY <a href="https://x.com/bqxtWsWbHs68254" target="_blank" rel="noopener noreferrer">じゃろ <span>@bqxtWsWbHs68254</span></a></div>
+<div>FAN-MADE TOOL ／ NOT AFFILIATED WITH HYPERGRYPH · YOSTAR</div>
+</footer>
 <div id="toast"></div>
 <div id="modal"><img id="mimg" alt="書き出した画像"><span style="color:#fff;font-size:.82rem;text-align:center">下のボタンで写真に保存できます。うまくいかない場合は、画像を長押ししてください。</span><div class="mrow"><button class="btn pri" id="mshare">写真に保存（共有）</button><button class="btn" id="msave">ファイルに保存</button><button class="btn ghost" id="mclose">閉じる</button></div></div>
 <script>
